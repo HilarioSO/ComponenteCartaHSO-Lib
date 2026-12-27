@@ -77,6 +77,7 @@ class CartaTest {
         assertTrue(carta.isSeleccionada());
         assertFalse(carta.isBocaArriba());
         assertEquals(1, eventos.get());
+        assertTrue(carta.getStyle().contains("#ffeb3b"));
     }
 
     @Test
@@ -93,6 +94,8 @@ class CartaTest {
         assertFalse(carta.isSeleccionada());
         assertEquals(1, volteos.get());
         assertEquals(0, selecciones.get());
+        assertTrue(carta.lookup("#lblValorCarta").isVisible());
+        assertFalse(carta.lookup("#panelReverso").isVisible());
     }
 
     @Test
